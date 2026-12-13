@@ -1,0 +1,46 @@
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px;
+  text-align: center;
+}
+
+.not-found-img {
+  max-width: 600px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.not-found-title {
+  font-family: 'Onest SemiBold', sans-serif;
+  font-size: 40px;
+  color: #404141;
+  margin: 0 0 16px;
+}
+
+.not-found-descr {
+  font-family: 'Onest Light', sans-serif;
+  font-size: 20px;
+  color: #222727;
+  margin: 0 0 32px;
+}
+
+.not-found-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #794a0b;
+  color: #fff;
+  padding: 10px 80px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'Onest SemiBold', sans-serif;
+  font-size: 20px;
+  transition: background-color 0.2s;
+}
+
+.not-found-btn:hover {
+  background-color: #633a06;
+}

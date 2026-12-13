@@ -15,7 +15,7 @@ export class PlaceModal {
   @Input() place!: Place;
   @Input() isFavorite: boolean = false;
   @Output() close = new EventEmitter<void>();
-  @Output() toggleFavorite = new EventEmitter<number>();
+  @Output() toggleFavorite = new EventEmitter<string>();
 
   onClose(): void {
     this.close.emit();

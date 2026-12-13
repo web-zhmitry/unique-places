@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FavoritesService } from '../../shareds/services/favorites';
+import { FavoritesStore } from '../../shareds/stores/favorites';
+import { AuthService } from '../../shareds/services/auth';
 
 @Component({
   selector: 'app-header',
@@ -8,6 +9,15 @@ import { FavoritesService } from '../../shareds/services/favorites';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
-  constructor(public favoritesService: FavoritesService) {}
+export class Header implements OnInit {
+  public favoritesStore = inject(FavoritesStore);
+  public authService = inject(AuthService);
+
+  ngOnInit() {
+    this.favoritesStore.loadFavorites();
+  }
+
+  onLogout(): void {
+    this.authService.logout();
+  }
 }

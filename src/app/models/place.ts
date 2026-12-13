@@ -1,13 +1,25 @@
 export interface Place {
-  id: number;
-  image: string;
-  title: string;
+  id: string;
+  name: string;
   category: string;
-  location: string;
-  rating: number;
-  priceCategory: number;
+  city: string;
+  country: string;
+  rating: number | null;
+  priceLevel: number | null;
   tags: string[];
+  shortDescription: string;
   description: string;
-  expanded: boolean;
+  imageUrl: string;
   badge: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+
+  title?: string;
+  image?: string;
+  location?: string;
+  priceCategory?: number;
+  expanded?: boolean;
 }

@@ -1,0 +1,37 @@
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 0;
+  position: relative;
+
+  .loadText {
+    margin-top: 32px;
+    font-family: 'Onest SemiBold', sans-serif;
+    font-size: 40px;
+    color: #404141;
+  }
+  .loadText:last-child {
+    margin-top: 16px;
+    font-size: 25px;
+    color: #222727;
+    font-family: 'Onest Light', sans-serif;
+
+  }
+}
+
+.spinner {
+  top: 35%;
+  position: absolute;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

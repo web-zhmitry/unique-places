@@ -14,7 +14,7 @@ import { Place } from '../../models/place';
 export class PlaceCard {
   @Input() place!: Place;
   @Input() isFavorite: boolean = false;
-  @Output() toggleFavorite = new EventEmitter<number>();
+  @Output() toggleFavorite = new EventEmitter<string>();
   @Output() openDetails = new EventEmitter<any>();
 
   onFavoriteClick(): void {

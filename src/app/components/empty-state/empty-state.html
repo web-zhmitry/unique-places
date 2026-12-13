@@ -1,0 +1,9 @@
+<div class="empty-container">
+  <img [src]="image" alt="Empty state" class="empty-img">
+  <h2 class="empty-title">{{ title }}</h2>
+  <p class="empty-descr">{{ description }}</p>
+
+  @if (showButton) {
+    <a routerLink="/places" class="empty-btn">Найти интересные места</a>
+  }
+</div>

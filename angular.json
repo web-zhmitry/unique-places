@@ -60,7 +60,8 @@
               "buildTarget": "unique-places:build:production"
             },
             "development": {
-              "buildTarget": "unique-places:build:development"
+              "buildTarget": "unique-places:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

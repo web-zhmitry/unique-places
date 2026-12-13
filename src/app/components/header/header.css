@@ -10,15 +10,18 @@
 
 .header__inner {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
 }
 
-.favorites-counter {
-  position: relative;
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .favorites-counter {
+  display: flex;
+  align-items: center;
   position: relative;
   cursor: pointer;
 }
@@ -32,10 +35,53 @@
   border-radius: 50%;
   background: #404141;
   color: #fff;
-  font-family: 'Onest Light';
+  font-family: Onest Light, sans-serif;
   font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+
+.header__nav {
+  display: flex;
+  align-self: center;
+  gap: 32px;
+  font-size: 16px;
+  color: #404141;
+  font-family: Onest SemiBold, sans-serif;
+
+  a,
+  a:visited,
+  a:active {
+    border-bottom: 1px solid transparent;
+    color: #404141;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #794a0b;
+    border-bottom: 1px solid #794a0b;
+  }
+  a.active {
+    color: #794a0b;
+    border-bottom: 1px solid #794a0b;
+  }
+}
+
+.exit {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-family: Onest Regular, sans-serif;
+  font-size: 16px;
+  color: #404141;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.exit:hover {
+  color: #794a0b;
 }

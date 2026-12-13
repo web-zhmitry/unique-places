@@ -9,8 +9,7 @@
 
     <div class="modal__wrap">
       <div class="modal__img-wrap">
-        <img [src]="place.image" [alt]="place.title" class="modal__img">
-        @if (place.badge) {
+        <img class="modal__img" [src]="'http://localhost:3000' + place.imageUrl" [alt]="place.name">        @if (place.badge) {
           <div class="modal__badge">{{ place.badge }}</div>
         }
 
@@ -36,14 +35,14 @@
       </div>
 
       <div class="modal__content">
-        <h2 class="modal__title">{{ place.title }}</h2>
-        <div class="item__class">{{ place.category | category }}</div>
-        <div class="modal__location">{{ place.location }}</div>
+        <h2 class="modal__title">{{ place.name }}</h2>
+        <div class="modal__class">{{ place.category | category }}</div>
+        <div class="modal__location">{{ place.city }}, {{ place.country }}</div>
 
         <div class="modal__star">
-          <div class="item__star-grade">{{ place.rating | rating }}</div>
-          @if (place.priceCategory) {
-            <div class="item__star-currency">{{ place.priceCategory | price }}</div>
+          <div class="modal__star-grade">{{ place.rating | rating }}</div>
+          @if (place.priceLevel) {
+            <div class="modal__star-currenc">{{ place.priceLevel  | price }}</div>
           }
         </div>
 

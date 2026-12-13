@@ -1,7 +1,6 @@
 <div class="item">
   <div class="item__img">
-    <img [src]="place.image" [alt]="place.title">
-
+    <img [src]="'http://localhost:3000' + place.imageUrl" [alt]="place.name">
     @if (place.badge) {
       <div class="item__badge">{{ place.badge }}</div>
     }
@@ -25,9 +24,9 @@
   </div>
 
   <div class="item__info">
-    <div class="item__title">{{ place.title }}</div>
+    <div class="item__title">{{ place.name }}</div>
     <div class="item__class">{{ place.category | category }}</div>
-    <div class="item__location">{{ place.location }}</div>
+    <div class="item__location">{{ place.city + ', ' + place.country }}</div>
 
     <div class="item__star">
       <div class="item__star-grade">{{ place.rating | rating }}</div>

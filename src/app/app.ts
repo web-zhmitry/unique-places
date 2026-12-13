@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-import { Header } from './components/header/header';
-import { Hero } from './components/hero/hero';
-import { Catalog } from './components/catalog/catalog';
-import { Footer } from './components/footer/footer';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Hero, Catalog, Footer],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {}

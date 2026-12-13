@@ -1,8 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({
-  name: 'category',
-})
+@Pipe({ name: 'category' })
 export class CategoryPipe implements PipeTransform {
   private categories: Record<string, string> = {
     hotel: 'Отель',

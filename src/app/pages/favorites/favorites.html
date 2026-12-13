@@ -1,0 +1,51 @@
+<div class="favorites-header__wrapper">
+  <div class="white-to-transparent"></div>
+  <img class="places-header" src="./img/favorites-header.png" alt="Избранное">
+</div>
+
+<div class="container">
+
+  <div class="favorites-title">
+    <span>Избранные места</span>
+    <div class="line-star">
+      <img src="/img/line.png" alt="line" class="line">
+      <img src="/img/star.png" alt="star" class="star">
+    </div>
+    <span>Места, которые вы хотите сохранить и однажды посетить</span>
+
+  </div>
+
+  <!-- cостояния -->
+  @if (favoritesStore.error()) {
+    <app-error-state (onRetry)="favoritesStore.reload()"></app-error-state>
+  } @else if (favoritesStore.loading()) {
+    <app-loader></app-loader>
+  } @else if (favoritesStore.favorites().length === 0) {
+    <app-empty-state
+      image="/img/favorites-empty.png"
+      title="В избранном пока ничего нет"
+      description="Сохраняйте интересные места, чтобы не потерять их"
+      [showButton]="true">
+    </app-empty-state>
+  } @else {
+    <div class="catalog__items">
+      @for (place of favoritesStore.favorites(); track place.id) {
+        <app-place-card
+          [place]="place"
+          [isFavorite]="true"
+          (toggleFavorite)="onToggleFavorite($event)"
+          (openDetails)="openDetails($event)">
+        </app-place-card>
+      }
+    </div>
+  }
+</div>
+
+@if (selectedPlace) {
+  <app-place-modal
+    [place]="selectedPlace"
+    [isFavorite]="true"
+    (close)="closeDetails()"
+    (toggleFavorite)="onToggleFavorite($event)">
+  </app-place-modal>
+}
