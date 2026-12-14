@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
+import { LoginResponse } from '../../models/auth';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -17,8 +18,8 @@ export class AuthService {
   accessToken = this._accessToken.asReadonly();
   isAuthenticated = this._isAuthenticated.asReadonly();
 
-  login(credentials: { email: string; password: string }): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/auth/login`, credentials).pipe(
+  login(credentials: { email: string; password: string }): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials).pipe(
       tap((response) => {
         this._accessToken.set(response.accessToken);
         this._refreshToken.set(response.refreshToken);

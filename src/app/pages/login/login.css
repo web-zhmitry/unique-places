@@ -103,7 +103,7 @@ form {
   }
 }
 
-.submit-form {
+.login-btn {
   padding: 15px;
   width: 400px;
   border-radius: 8px;
@@ -132,7 +132,7 @@ form {
 
 .password-wrapper input {
   width: 100%;
-  padding-right: 45px; /* место под иконку */
+  padding-right: 45px;
 }
 
 .eye-btn {
@@ -160,7 +160,6 @@ form.server-error input {
   background-color: #fff3f4;
 }
 
-/* красим невалидные поля, если была попытка отправки или поле тронуто */
 input.ng-invalid.ng-touched,
 input.ng-invalid.submitted {
   border-color: #f70c1b;

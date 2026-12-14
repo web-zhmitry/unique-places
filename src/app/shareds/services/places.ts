@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Place } from '../../models/place';
+import { Place, AddFavoriteResponse, RemoveFavoriteResponse } from '../../models/place';
 
 @Injectable({
   providedIn: 'root',
@@ -16,16 +16,18 @@ export class PlacesRepository {
       params = params.set('category', category);
     }
     return this.http.get<{ items: Place[]; total: number }>(this.apiUrl, { params });
-    // сломанный url для проверки
-    // return this.http.get<{ items: Place[]; total: number }>(this.apiUrl + '/error', { params });
   }
 
-  addFavorite(placeId: string): Observable<any> {
-    return this.http.post(`${this.apiUrl.replace('/places', '/favorites')}`, { placeId });
+  addFavorite(placeId: string): Observable<AddFavoriteResponse> {
+    return this.http.post<AddFavoriteResponse>(this.apiUrl.replace('/places', '/favorites'), {
+      placeId,
+    });
   }
 
-  removeFavorite(placeId: string): Observable<any> {
-    return this.http.delete(`${this.apiUrl.replace('/places', '/favorites')}/${placeId}`);
+  removeFavorite(placeId: string): Observable<RemoveFavoriteResponse> {
+    return this.http.delete<RemoveFavoriteResponse>(
+      `${this.apiUrl.replace('/places', '/favorites')}/${placeId}`,
+    );
   }
 
   getFavorites(): Observable<{ items: Place[]; total: number }> {

@@ -12,10 +12,32 @@ import { Place } from '../../models/place';
   styleUrl: './place-modal.css',
 })
 export class PlaceModal {
-  @Input() place!: Place;
+  @Input() place: Place;
   @Input() isFavorite: boolean = false;
   @Output() close = new EventEmitter<void>();
   @Output() toggleFavorite = new EventEmitter<string>();
+
+  constructor() {
+    this.place = {
+      id: '',
+      name: '',
+      category: '',
+      city: '',
+      country: '',
+      rating: null,
+      priceLevel: null,
+      tags: [],
+      shortDescription: '',
+      description: '',
+      imageUrl: '',
+      badge: null,
+      latitude: null,
+      longitude: null,
+      isPublished: false,
+      createdAt: '',
+      updatedAt: '',
+    };
+  }
 
   onClose(): void {
     this.close.emit();

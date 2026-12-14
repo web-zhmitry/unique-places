@@ -9,14 +9,19 @@
         </div>
         <p>Откройте доступ к уникальным местам со всего мира</p>
 
-        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" [class.server-error]="errorMessage()">
+        <form (submit)="onSubmit(); $event.preventDefault()" [class.server-error]="errorMessage()">
           <div class="form-group">
             <label>Введите Email</label>
-            <input type="email" formControlName="email" placeholder="Введите email"/>
-
-            <!--ошибка пустого поля-->
-            @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-              <span class="field-error">Введите email</span>
+            <input type="email" [formField]="loginForm.email" placeholder="Введите email"/>
+            @if ((submitted || loginForm.email().touched()) && loginForm.email().invalid()) {
+              <span class="field-error">
+            @if (loginForm.email().errors().some(e => e.kind === 'required')) {
+              Введите email
+            }
+                @if (loginForm.email().errors().some(e => e.kind === 'email')) {
+                  Введите корректный email
+                }
+              </span>
             }
           </div>
 
@@ -25,38 +30,27 @@
             <div class="password-wrapper">
               <input
                 [type]="showPassword ? 'text' : 'password'"
-                formControlName="password"
+                [formField]="loginForm.password"
                 placeholder="Введите пароль"
                 (input)="onPasswordInput()"
               />
-              @if (loginForm.get('password')?.value) {
-                <button type="button" class="eye-btn" (click)="togglePassword()">
-                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M29.4437 15.1938C26.4812 8.95313 22.0031 5.8125 15.9999 5.8125C9.99369 5.8125 5.51869 8.95312 2.55619 15.1969C2.43736 15.4485 2.37573 15.7233 2.37573 16.0016C2.37573 16.2798 2.43736 16.5546 2.55619 16.8062C5.51869 23.0469 9.99681 26.1875 15.9999 26.1875C22.0062 26.1875 26.4812 23.0469 29.4437 16.8031C29.6843 16.2969 29.6843 15.7094 29.4437 15.1938ZM15.9999 23.9375C10.9593 23.9375 7.26869 21.3813 4.66556 16C7.26869 10.6188 10.9593 8.0625 15.9999 8.0625C21.0406 8.0625 24.7312 10.6188 27.3343 16C24.7343 21.3813 21.0437 23.9375 15.9999 23.9375ZM15.8749 10.5C12.8374 10.5 10.3749 12.9625 10.3749 16C10.3749 19.0375 12.8374 21.5 15.8749 21.5C18.9124 21.5 21.3749 19.0375 21.3749 16C21.3749 12.9625 18.9124 10.5 15.8749 10.5ZM15.8749 19.5C13.9406 19.5 12.3749 17.9344 12.3749 16C12.3749 14.0656 13.9406 12.5 15.8749 12.5C17.8093 12.5 19.3749 14.0656 19.3749 16C19.3749 17.9344 17.8093 19.5 15.8749 19.5Z"
-                      fill="#404141"/>
-                  </svg>
-                </button>
+              @if (model().password) {
+                <button type="button" class="eye-btn" (click)="togglePassword()">👁</button>
               }
             </div>
-
-            <!--ошибка пустого поля-->
-            @if (loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched) {
-              <span class="field-error">Введите пароль</span>
-            }
-
-            <!--ошибка длины пароля-->
-            @if (submitted && loginForm.get('password')?.invalid) {
-              <span class="field-error">Пароль должен быть не менее 6 символов</span>
+            @if ((submitted || loginForm.password().touched()) && loginForm.password().invalid()) {
+              <span class="field-error">
+    @if (loginForm.password().errors().some(e => e.kind === 'required')) { Введите пароль }
+                @if (loginForm.password().errors().some(e => e.kind === 'minLength')) { Пароль должен быть не менее 8 символов }
+  </span>
             }
           </div>
 
-          <!--ошибка с сервера-->
           @if (errorMessage()) {
             <div class="error-message">{{ errorMessage() }}</div>
           }
 
-          <button class="submit-form" type="submit" [disabled]="isLoading() || loginForm.invalid">
+          <button class="login-btn" type="submit" [disabled]="isLoading() || loginForm().invalid()">
             @if (isLoading()) {
               Вход...
             } @else {

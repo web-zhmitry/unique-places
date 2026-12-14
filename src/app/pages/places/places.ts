@@ -79,9 +79,9 @@ export class Places implements OnInit {
   getEmptyImage(): string {
     const category = this.route.snapshot.queryParamMap.get('category');
     if (!category || category === 'all') {
-      return '/img/empty-box.png'; // Картинка коробки для "Все"
+      return '/img/empty-box.png';
     }
-    return '/img/empty.png'; // Картинка лупы для категорий
+    return '/img/empty.png';
   }
 
   getEmptyTitle(): string {

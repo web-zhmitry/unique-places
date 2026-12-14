@@ -23,3 +23,18 @@ export interface Place {
   priceCategory?: number;
   expanded?: boolean;
 }
+
+export interface Favorite {
+  id: string;
+  placeId: string;
+  createdAt: string;
+}
+
+export interface AddFavoriteResponse {
+  favorite: Favorite;
+  place: Place;
+}
+
+export interface RemoveFavoriteResponse {
+  ok: boolean;
+}

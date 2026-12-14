@@ -12,10 +12,32 @@ import { Place } from '../../models/place';
   styleUrl: './place-card.css',
 })
 export class PlaceCard {
-  @Input() place!: Place;
+  @Input() place: Place;
   @Input() isFavorite: boolean = false;
   @Output() toggleFavorite = new EventEmitter<string>();
-  @Output() openDetails = new EventEmitter<any>();
+  @Output() openDetails = new EventEmitter<Place>();
+
+  constructor() {
+    this.place = {
+      id: '',
+      name: '',
+      category: '',
+      city: '',
+      country: '',
+      rating: null,
+      priceLevel: null,
+      tags: [],
+      shortDescription: '',
+      description: '',
+      imageUrl: '',
+      badge: null,
+      latitude: null,
+      longitude: null,
+      isPublished: false,
+      createdAt: '',
+      updatedAt: '',
+    };
+  }
 
   onFavoriteClick(): void {
     this.toggleFavorite.emit(this.place.id);

@@ -5,6 +5,7 @@ import { PlaceModal } from '../../components/place-modal/place-modal';
 import { Loader } from '../../components/loader/loader';
 import { EmptyState } from '../../components/empty-state/empty-state';
 import { ErrorState } from '../../components/error-state/error-state';
+import { Place } from '../../models/place';
 
 @Component({
   selector: 'app-favorites',
@@ -15,9 +16,9 @@ import { ErrorState } from '../../components/error-state/error-state';
 export class Favorites implements OnInit {
   public favoritesStore = inject(FavoritesStore);
 
-  selectedPlace: any = null;
+  selectedPlace: Place | null = null;
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.favoritesStore.loadFavorites();
   }
 
@@ -25,7 +26,7 @@ export class Favorites implements OnInit {
     this.favoritesStore.toggleFavorite(placeId);
   }
 
-  openDetails(place: any): void {
+  openDetails(place: Place): void {
     this.selectedPlace = place;
   }
 
