@@ -16,13 +16,27 @@ export interface Place {
   isPublished: boolean;
   createdAt: string;
   updatedAt: string;
-
-  title?: string;
-  image?: string;
-  location?: string;
-  priceCategory?: number;
-  expanded?: boolean;
 }
+
+export const EMPTY_PLACE: Place = {
+  id: '',
+  name: '',
+  category: '',
+  city: '',
+  country: '',
+  rating: null,
+  priceLevel: null,
+  tags: [],
+  shortDescription: '',
+  description: '',
+  imageUrl: '',
+  badge: null,
+  latitude: null,
+  longitude: null,
+  isPublished: false,
+  createdAt: '',
+  updatedAt: '',
+};
 
 export interface Favorite {
   id: string;

@@ -1,5 +1,7 @@
-<div class="loader-container">
-  <img src="./img/load-img.png" alt="loading">
+<div class="loader-container" [class.loader-container--overlay]="overlay">
+  @if (!overlay) {
+    <img src="./img/load-img.png" alt="loading" />
+  }
   <div class="spinner">
     <svg width="66" height="69" viewBox="0 0 66 69" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="33" cy="6" r="6" fill="#AF8447" />
@@ -14,6 +16,8 @@
       <circle cx="6" cy="43" r="6" fill="#AF8447" fill-opacity="0.7" />
     </svg>
   </div>
-  <p class="loadText">Загружаем места...</p>
-  <p class="loadText">Это займет всего несколько секунд</p>
+  <p class="loadText">{{ title }}</p>
+  @if (!overlay) {
+    <p class="loadText loadText--sub">Это займет всего несколько секунд</p>
+  }
 </div>

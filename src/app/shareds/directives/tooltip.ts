@@ -1,10 +1,10 @@
-import { Directive, ElementRef, Input, HostListener, Renderer2, OnDestroy } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input, OnDestroy, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[appTooltip]',
 })
 export class TooltipDirective implements OnDestroy {
-  @Input('appTooltip') text: string = '';
+  @Input('appTooltip') text = '';
   private tooltipElement: HTMLElement | null = null;
 
   constructor(
@@ -28,15 +28,17 @@ export class TooltipDirective implements OnDestroy {
 
   @HostListener('mouseleave')
   onMouseLeave(): void {
-    if (this.tooltipElement) {
-      this.renderer.removeChild(document.body, this.tooltipElement);
-      this.tooltipElement = null;
-    }
+    this.removeTooltip();
   }
 
   ngOnDestroy(): void {
+    this.removeTooltip();
+  }
+
+  private removeTooltip(): void {
     if (this.tooltipElement) {
       this.renderer.removeChild(document.body, this.tooltipElement);
+      this.tooltipElement = null;
     }
   }
 }

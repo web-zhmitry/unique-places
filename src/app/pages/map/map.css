@@ -1,0 +1,136 @@
+.container {
+  position: relative;
+}
+
+.map-header__wrapper {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+
+  .white-to-transparent {
+    position: absolute;
+    left: 0;
+    height: 273px;
+    width: 80%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 60%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 0 0 0 40%;
+  }
+
+  img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.map-header__wrapper-title {
+  top: -290px;
+  width: 590px;
+  position: absolute;
+  margin-top: 60px;
+  z-index: 1;
+
+  span:first-child {
+    font-size: 45px;
+    font-family:
+      Playfair Display,
+      serif;
+  }
+
+  span:last-child {
+    font-size: 25px;
+    font-family: 'Onest Light', serif;
+  }
+
+  .line-star {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    z-index: 1;
+  }
+}
+
+.map-wrapper {
+  position: relative;
+  margin-bottom: 100px;
+}
+
+.map-wrapper--hidden {
+  display: none;
+}
+
+.map-container {
+  max-width: 100%;
+  height: 575px;
+  border-radius: 32px;
+}
+
+.map-error {
+  height: 575px;
+  margin-bottom: 100px;
+  border-radius: 32px;
+  background: #f4f0e9;
+  overflow: hidden;
+
+  app-error-state {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.map-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+  background: rgba(244, 240, 233, 0.8);
+}
+
+.map-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 32px;
+  background: rgba(244, 240, 233, 0.6);
+}
+
+.map-empty__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 548px;
+  max-width: 100%;
+  padding: 32px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.map-empty__image {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.map-empty__title {
+  margin-bottom: 14px;
+  font-family: 'Onest SemiBold', sans-serif;
+  font-size: 28px;
+  line-height: 36px;
+  color: #404141;
+}
+
+.map-empty__descr {
+  font-family: 'Onest Regular', sans-serif;
+  font-size: 24px;
+  line-height: 31px;
+  color: #222727;
+}

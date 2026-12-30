@@ -4,21 +4,31 @@
       <div class="login-form-side">
         <h1>Войти в unique.places</h1>
         <div class="line-star">
-          <img src="/img/line.png" alt="line" class="line">
-          <img src="/img/star.png" alt="star" class="star">
+          <img src="/img/line.png" alt="" class="line" />
+          <img src="/img/star.png" alt="" class="star" />
         </div>
         <p>Откройте доступ к уникальным местам со всего мира</p>
 
         <form (submit)="onSubmit(); $event.preventDefault()" [class.server-error]="errorMessage()">
           <div class="form-group">
             <label>Введите Email</label>
-            <input type="email" [formField]="loginForm.email" placeholder="Введите email"/>
+            <input type="email" [formField]="loginForm.email" placeholder="Введите email" />
             @if ((submitted || loginForm.email().touched()) && loginForm.email().invalid()) {
               <span class="field-error">
-            @if (loginForm.email().errors().some(e => e.kind === 'required')) {
-              Введите email
-            }
-                @if (loginForm.email().errors().some(e => e.kind === 'email')) {
+                @if (
+                  loginForm
+                    .email()
+                    .errors()
+                    .some((e) => e.kind === 'required')
+                ) {
+                  Введите email
+                }
+                @if (
+                  loginForm
+                    .email()
+                    .errors()
+                    .some((e) => e.kind === 'email')
+                ) {
                   Введите корректный email
                 }
               </span>
@@ -35,14 +45,35 @@
                 (input)="onPasswordInput()"
               />
               @if (model().password) {
-                <button type="button" class="eye-btn" (click)="togglePassword()">👁</button>
+                <button
+                  type="button"
+                  class="eye-btn"
+                  aria-label="Показать пароль"
+                  (click)="togglePassword()"
+                >
+                  👁
+                </button>
               }
             </div>
             @if ((submitted || loginForm.password().touched()) && loginForm.password().invalid()) {
               <span class="field-error">
-    @if (loginForm.password().errors().some(e => e.kind === 'required')) { Введите пароль }
-                @if (loginForm.password().errors().some(e => e.kind === 'minLength')) { Пароль должен быть не менее 8 символов }
-  </span>
+                @if (
+                  loginForm
+                    .password()
+                    .errors()
+                    .some((e) => e.kind === 'required')
+                ) {
+                  Введите пароль
+                }
+                @if (
+                  loginForm
+                    .password()
+                    .errors()
+                    .some((e) => e.kind === 'minLength')
+                ) {
+                  Пароль должен быть не менее 8 символов
+                }
+              </span>
             }
           </div>
 
@@ -61,10 +92,10 @@
       </div>
 
       <div class="login-image-side">
-        <img src="/img/login-bg.png" alt="Unique places"/>
+        <img src="/img/login-bg.png" alt="Unique places" />
       </div>
     </div>
   </div>
 
-  <app-footer></app-footer>
+  <app-footer />
 </div>

@@ -1,38 +1,39 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Place, AddFavoriteResponse, RemoveFavoriteResponse } from '../../models/place';
+import { AddFavoriteResponse, Place, RemoveFavoriteResponse } from '../../models/place';
+import { environment } from '../../../environments/environment';
+
+interface PlacesResponse {
+  items: Place[];
+  total: number;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class PlacesRepository {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/places';
+  private apiUrl = `${environment.apiBaseUrl}/api/places`;
+  private favoritesUrl = `${environment.apiBaseUrl}/api/favorites`;
 
-  getPlaces(category?: string): Observable<{ items: Place[]; total: number }> {
+  getPlaces(category?: string): Observable<PlacesResponse> {
     let params = new HttpParams();
     if (category && category !== 'all') {
       params = params.set('category', category);
     }
-    return this.http.get<{ items: Place[]; total: number }>(this.apiUrl, { params });
+    return this.http.get<PlacesResponse>(this.apiUrl, { params });
   }
 
   addFavorite(placeId: string): Observable<AddFavoriteResponse> {
-    return this.http.post<AddFavoriteResponse>(this.apiUrl.replace('/places', '/favorites'), {
-      placeId,
-    });
+    return this.http.post<AddFavoriteResponse>(this.favoritesUrl, { placeId });
   }
 
   removeFavorite(placeId: string): Observable<RemoveFavoriteResponse> {
-    return this.http.delete<RemoveFavoriteResponse>(
-      `${this.apiUrl.replace('/places', '/favorites')}/${placeId}`,
-    );
+    return this.http.delete<RemoveFavoriteResponse>(`${this.favoritesUrl}/${placeId}`);
   }
 
-  getFavorites(): Observable<{ items: Place[]; total: number }> {
-    return this.http.get<{ items: Place[]; total: number }>(
-      this.apiUrl.replace('/places', '/favorites'),
-    );
+  getFavorites(): Observable<PlacesResponse> {
+    return this.http.get<PlacesResponse>(this.favoritesUrl);
   }
 }

@@ -1,40 +1,40 @@
 <div class="places-header__wrapper">
   <div class="white-to-transparent"></div>
-  <img class="places-header" src="./img/places-header.png" alt="Места">
+  <img class="places-header" src="./img/places-header.png" alt="Места" />
 </div>
 
 <div class="container">
-
   <div class="places-title">
     <span>Места</span>
     <div class="line-star">
-      <img src="/img/line.png" alt="line" class="line">
-      <img src="/img/star.png" alt="star" class="star">
+      <img src="/img/line.png" alt="" class="line" />
+      <img src="/img/star.png" alt="" class="star" />
     </div>
   </div>
 
   <div class="tabs">
     @for (cat of categories; track cat) {
       <button
+        type="button"
         class="tab"
         [class.active]="isCategoryActive(cat)"
-        (click)="setCategory(cat)">
+        (click)="setCategory(cat)"
+      >
         {{ cat === 'all' ? 'Все' : (cat | category) }}
       </button>
     }
   </div>
 
-  <!-- состояния -->
   @if (store.error()) {
-    <app-error-state (onRetry)="reload()"></app-error-state>
+    <app-error-state (onRetry)="reload()" />
   } @else if (store.loading()) {
-    <app-loader></app-loader>
+    <app-loader />
   } @else if (store.places().length === 0) {
     <app-empty-state
       [image]="getEmptyImage()"
       [title]="getEmptyTitle()"
-      [description]="getEmptyDescription()">
-    </app-empty-state>
+      [description]="getEmptyDescription()"
+    />
   } @else {
     <div class="catalog__items">
       @for (place of store.places(); track place.id) {
@@ -42,19 +42,19 @@
           [place]="place"
           [isFavorite]="favoritesStore.isFavorite(place.id)"
           (toggleFavorite)="onToggleFavorite($event)"
-          (openDetails)="openDetails($event)">
-        </app-place-card>
+          (openDetails)="openDetails($event)"
+        />
       }
     </div>
   }
 
-  @if (selectedPlace()) {
+  @let selected = selectedPlace();
+  @if (selected) {
     <app-place-modal
-      [place]="selectedPlace()!"
-      [isFavorite]="favoritesStore.isFavorite(selectedPlace()!.id)"
+      [place]="selected"
+      [isFavorite]="favoritesStore.isFavorite(selected.id)"
       (close)="closeDetails()"
-      (toggleFavorite)="onToggleFavorite($event)">
-    </app-place-modal>
+      (toggleFavorite)="onToggleFavorite($event)"
+    />
   }
-
 </div>

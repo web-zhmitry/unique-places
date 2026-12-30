@@ -1,14 +1,14 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EmptyState } from '../../components/empty-state/empty-state';
+import { ErrorState } from '../../components/error-state/error-state';
+import { Loader } from '../../components/loader/loader';
 import { PlaceCard } from '../../components/place-card/place-card';
-import { CategoryPipe } from '../../shareds/pipes/category-pipe';
+import { PlaceModal } from '../../components/place-modal/place-modal';
+import { Place } from '../../models/place';
+import { CATEGORIES, CategoryPipe } from '../../shareds/pipes/category-pipe';
 import { FavoritesStore } from '../../shareds/stores/favorites';
 import { PlacesStore } from '../../shareds/stores/places';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Loader } from '../../components/loader/loader';
-import { Place } from '../../models/place';
-import { PlaceModal } from '../../components/place-modal/place-modal';
-import { ErrorState } from '../../components/error-state/error-state';
-import { EmptyState } from '../../components/empty-state/empty-state';
 
 @Component({
   selector: 'app-places',
@@ -16,7 +16,6 @@ import { EmptyState } from '../../components/empty-state/empty-state';
   templateUrl: './places.html',
   styleUrl: './places.css',
 })
-
 export class Places implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -24,6 +23,16 @@ export class Places implements OnInit {
   public favoritesStore = inject(FavoritesStore);
 
   selectedPlace = signal<Place | null>(null);
+  category = signal('all');
+  categories = CATEGORIES;
+
+  ngOnInit(): void {
+    this.route.queryParamMap.subscribe((params) => {
+      const category = params.get('category') || 'all';
+      this.category.set(category);
+      this.store.loadPlaces(category);
+    });
+  }
 
   openDetails(place: Place): void {
     this.selectedPlace.set(place);
@@ -33,38 +42,12 @@ export class Places implements OnInit {
     this.selectedPlace.set(null);
   }
 
-  categories = [
-    'all',
-    'hotel',
-    'restaurant',
-    'entertainment',
-    'nature',
-    'culture',
-    'architecture',
-    'spa',
-  ];
-
-  ngOnInit() {
-    // загружаем избранное один раз при входе
-    this.favoritesStore.loadFavorites();
-
-    // подписываемся на изменение категории в URL
-    this.route.queryParamMap.subscribe((params) => {
-      const category = params.get('category') || 'all';
-      this.store.loadPlaces(category);
-    });
-  }
-
   setCategory(category: string): void {
     this.router.navigate(['/places'], { queryParams: { category } });
   }
 
   isCategoryActive(category: string): boolean {
-    const currentCategory = this.route.snapshot.queryParamMap.get('category');
-    if (!currentCategory && category === 'all') {
-      return true;
-    }
-    return currentCategory === category;
+    return this.category() === category;
   }
 
   onToggleFavorite(placeId: string): void {
@@ -72,31 +55,20 @@ export class Places implements OnInit {
   }
 
   reload(): void {
-    const category = this.route.snapshot.queryParamMap.get('category') || 'all';
-    this.store.loadPlaces(category);
+    this.store.loadPlaces(this.category());
   }
 
   getEmptyImage(): string {
-    const category = this.route.snapshot.queryParamMap.get('category');
-    if (!category || category === 'all') {
-      return '/img/empty-box.png';
-    }
-    return '/img/empty.png';
+    return this.category() === 'all' ? '/img/empty-box.png' : '/img/empty.png';
   }
 
   getEmptyTitle(): string {
-    const category = this.route.snapshot.queryParamMap.get('category');
-    if (!category || category === 'all') {
-      return 'Здесь пока ничего нет';
-    }
-    return 'Ничего не найдено';
+    return this.category() === 'all' ? 'Здесь пока ничего нет' : 'Ничего не найдено';
   }
 
   getEmptyDescription(): string {
-    const category = this.route.snapshot.queryParamMap.get('category');
-    if (!category || category === 'all') {
-      return 'Мы добавим уникальные места позже';
-    }
-    return 'В этой категории пока нет уникальных мест';
+    return this.category() === 'all'
+      ? 'Мы добавим уникальные места позже'
+      : 'В этой категории пока нет уникальных мест';
   }
 }

@@ -12,27 +12,33 @@
 }
 
 .empty-title {
-  font-family: Onest SemiBold, sans-serif;
+  font-family:
+    Onest SemiBold,
+    sans-serif;
   font-size: 40px;
   color: #222727;
   margin: 0 0 16px;
 }
 
 .empty-descr {
-  font-family: Onest Light, sans-serif;
+  font-family:
+    Onest Light,
+    sans-serif;
   font-size: 25px;
   color: #404141;
   margin-bottom: 24px;
 }
 
 .empty-btn {
-  background-color: #794A0B;
+  background-color: #794a0b;
   color: #fff;
   width: 400px;
   padding: 15px;
   border-radius: 8px;
   text-decoration: none;
-  font-family: Onest SemiBold, sans-serif;
+  font-family:
+    Onest SemiBold,
+    sans-serif;
   font-size: 20px;
   transition: background-color 0.2s;
 }

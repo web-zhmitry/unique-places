@@ -1,9 +1,10 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TooltipDirective } from '../../shareds/directives/tooltip';
 import { PricePipe } from '../../shareds/pipes/price-pipe';
 import { RatingPipe } from '../../shareds/pipes/rating-pipe';
 import { CategoryPipe } from '../../shareds/pipes/category-pipe';
-import { Place } from '../../models/place';
+import { EMPTY_PLACE, Place } from '../../models/place';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-place-card',
@@ -12,32 +13,12 @@ import { Place } from '../../models/place';
   styleUrl: './place-card.css',
 })
 export class PlaceCard {
-  @Input() place: Place;
-  @Input() isFavorite: boolean = false;
+  readonly imagesBaseUrl = environment.imagesBaseUrl;
+
+  @Input() place: Place = EMPTY_PLACE;
+  @Input() isFavorite = false;
   @Output() toggleFavorite = new EventEmitter<string>();
   @Output() openDetails = new EventEmitter<Place>();
-
-  constructor() {
-    this.place = {
-      id: '',
-      name: '',
-      category: '',
-      city: '',
-      country: '',
-      rating: null,
-      priceLevel: null,
-      tags: [],
-      shortDescription: '',
-      description: '',
-      imageUrl: '',
-      badge: null,
-      latitude: null,
-      longitude: null,
-      isPublished: false,
-      createdAt: '',
-      updatedAt: '',
-    };
-  }
 
   onFavoriteClick(): void {
     this.toggleFavorite.emit(this.place.id);

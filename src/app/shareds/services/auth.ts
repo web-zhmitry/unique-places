@@ -1,24 +1,24 @@
-import { Injectable, signal, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
-import { LoginResponse } from '../../models/auth';
+import { Observable, tap } from 'rxjs';
+import { LoginCredentials, LoginResponse } from '../../models/auth';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = `${environment.apiBaseUrl}/api`;
 
   private _accessToken = signal<string | null>(null);
   private _refreshToken = signal<string | null>(localStorage.getItem('refreshToken'));
-  private _isAuthenticated = signal<boolean>(false);
+  private _isAuthenticated = signal(false);
 
   accessToken = this._accessToken.asReadonly();
   isAuthenticated = this._isAuthenticated.asReadonly();
 
-  login(credentials: { email: string; password: string }): Observable<LoginResponse> {
+  login(credentials: LoginCredentials): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials).pipe(
       tap((response) => {
         this._accessToken.set(response.accessToken);
@@ -43,7 +43,7 @@ export class AuthService {
   logout(): void {
     const refreshToken = this._refreshToken();
     this.http.post(`${this.apiUrl}/auth/logout`, { refreshToken }).subscribe({
-      complete: () => this.clearSession(),
+      error: () => {},
     });
     this.clearSession();
   }

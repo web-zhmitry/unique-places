@@ -32,7 +32,7 @@
   gap: 10px;
   width: 400px;
   padding: 10px 0;
-  background: #794A0B;
+  background: #794a0b;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -44,4 +44,14 @@
 
 .error-btn:hover {
   background: #633a06;
+}
+
+.error-container--compact {
+  height: 100%;
+  padding: 0;
+
+  .error-img {
+    height: auto;
+    margin-bottom: 24px;
+  }
 }

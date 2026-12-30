@@ -1,11 +1,9 @@
 :host {
   display: block;
-  background-image: url("/img/catalog-bg.png");
+  background-image: url('/img/catalog-bg.png');
 }
 
 .container {
-  max-width: 1440px;
-  margin: 0 auto;
   padding: 60px 120px;
   position: relative;
 }
@@ -40,13 +38,14 @@
 
   span:first-child {
     font-size: 45px;
-    font-family: Playfair Display, serif;
+    font-family:
+      Playfair Display,
+      serif;
   }
 
   span:last-child {
-
     font-size: 25px;
-    font-family: "Onest Light", serif;
+    font-family: 'Onest Light', serif;
   }
 
   .line-star {
@@ -57,28 +56,9 @@
   }
 }
 
-.page-title {
-  font-family: Onest Bold, serif;
-  font-size: 40px;
-  margin-bottom: 40px;
-  color: #404141;
-}
-
 .catalog__items {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: start;
-}
-
-.loading, .error, .empty {
-  text-align: center;
-  font-family: 'Onest Regular';
-  font-size: 20px;
-  padding: 50px 0;
-  color: #404141;
-}
-
-.error {
-  color: #d32f2f;
 }

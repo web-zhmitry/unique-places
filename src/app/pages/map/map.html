@@ -1,0 +1,64 @@
+<div class="map-header__wrapper">
+  <div class="white-to-transparent"></div>
+  <img class="places-header" src="./img/map_image.png" alt="Карта" />
+</div>
+
+<div class="container">
+  <div class="map-header__wrapper-title">
+    <span>Карта уникальных мест</span>
+    <div class="line-star">
+      <img src="/img/line.png" alt="" class="line" />
+      <img src="/img/star.png" alt="" class="star" />
+    </div>
+    <span>
+      Исследуйте необычные места со всего мира и находите новые точки для будущих путешествий
+    </span>
+  </div>
+
+  <div class="tabs">
+    @for (cat of categories; track cat) {
+      <button
+        type="button"
+        class="tab"
+        [class.active]="isCategoryActive(cat)"
+        (click)="setCategory(cat)"
+      >
+        {{ cat === 'all' ? 'Все' : (cat | category) }}
+      </button>
+    }
+  </div>
+
+  @if (store.error()) {
+    <div class="map-error">
+      <app-error-state [compact]="true" image="./img/error-cloud.png" (onRetry)="reload()" />
+    </div>
+  }
+
+  <div class="map-wrapper" [class.map-wrapper--hidden]="!!store.error()">
+    <div class="map-container" #mapContainer></div>
+
+    @if (store.loading()) {
+      <div class="map-loader">
+        <app-loader [overlay]="true" title="Загружаем уникальные места" />
+      </div>
+    } @else if (store.places().length === 0) {
+      <div class="map-empty">
+        <div class="map-empty__card">
+          <img class="map-empty__image" src="./img/empty-map.png" alt="" />
+          <h2 class="map-empty__title">Здесь пока нет уникальных мест</h2>
+          <p class="map-empty__descr">Попробуйте выбрать другую категорию</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @let selected = selectedPlace();
+  @if (selected) {
+    <app-place-modal
+      [place]="selected"
+      [isFavorite]="favoritesStore.isFavorite(selected.id)"
+      (close)="closeDetails()"
+      (toggleFavorite)="onToggleFavorite($event)"
+    />
+  }
+</div>

@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { PlacesRepository } from '../services/places';
 import { Place } from '../../models/place';
 
@@ -7,14 +7,12 @@ import { Place } from '../../models/place';
 })
 export class FavoritesStore {
   private repository = inject(PlacesRepository);
+  private favoriteIds = computed(() => new Set(this.favorites().map((place) => place.id)));
 
-  // состояния
   favorites = signal<Place[]>([]);
-  loading = signal<boolean>(false);
+  loading = signal(false);
   error = signal<string | null>(null);
-
-  // вычисляемый сигнал для быстрой проверки
-  favoriteIds = computed(() => this.favorites().map((f) => f.id));
+  count = computed(() => this.favorites().length);
 
   loadFavorites(): void {
     this.loading.set(true);
@@ -33,33 +31,25 @@ export class FavoritesStore {
   }
 
   toggleFavorite(placeId: string): void {
-    const isFav = this.favoriteIds().includes(placeId);
-
-    if (isFav) {
+    if (this.isFavorite(placeId)) {
       this.repository.removeFavorite(placeId).subscribe({
         next: () => {
-          this.favorites.update((current) => current.filter((p) => p.id !== placeId));
+          this.favorites.update((current) => current.filter((place) => place.id !== placeId));
         },
         error: () => alert('Ошибка при удалении из избранного'),
       });
-    } else {
-      this.repository.addFavorite(placeId).subscribe({
-        next: (response) => {
-          this.favorites.update((current) => [...current, response.place]);
-        },
-        error: () => alert('Ошибка при добавлении в избранное'),
-      });
+      return;
     }
+
+    this.repository.addFavorite(placeId).subscribe({
+      next: (response) => {
+        this.favorites.update((current) => [...current, response.place]);
+      },
+      error: () => alert('Ошибка при добавлении в избранное'),
+    });
   }
 
   isFavorite(placeId: string): boolean {
-    return this.favoriteIds().includes(placeId);
-  }
-
-  count = computed(() => this.favorites().length);
-
-  // повторная загрузка (для кнопки Retry)
-  reload(): void {
-    this.loadFavorites();
+    return this.favoriteIds().has(placeId);
   }
 }

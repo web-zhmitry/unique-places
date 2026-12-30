@@ -35,7 +35,9 @@
   border-radius: 50%;
   background: #404141;
   color: #fff;
-  font-family: Onest Light, sans-serif;
+  font-family:
+    Onest Light,
+    sans-serif;
   font-size: 12px;
   display: flex;
   align-items: center;
@@ -49,7 +51,9 @@
   gap: 32px;
   font-size: 16px;
   color: #404141;
-  font-family: Onest SemiBold, sans-serif;
+  font-family:
+    Onest SemiBold,
+    sans-serif;
 
   a,
   a:visited,
@@ -73,7 +77,9 @@
   display: flex;
   gap: 6px;
   align-items: center;
-  font-family: Onest Regular, sans-serif;
+  font-family:
+    Onest Regular,
+    sans-serif;
   font-size: 16px;
   color: #404141;
   background: none;

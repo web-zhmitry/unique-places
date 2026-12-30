@@ -1,12 +1,9 @@
 :host {
   display: block;
-  background-image: url("/img/catalog-bg.png");
+  background-image: url('/img/catalog-bg.png');
 }
 
 .container {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 120px;
   position: relative;
 }
 
@@ -36,10 +33,14 @@
   position: absolute;
   margin-top: 60px;
   z-index: 1;
+
   span {
     font-size: 45px;
-    font-family: Playfair Display, serif;
+    font-family:
+      Playfair Display,
+      serif;
   }
+
   .line-star {
     display: flex;
     align-items: center;
@@ -48,49 +49,10 @@
   }
 }
 
-.tabs {
-  display: flex;
-  gap: 16px;
-  padding: 60px 0 30px;
-}
-
-.tab {
-  border: 1px solid #e8d8b8;
-  border-radius: 100px;
-  padding: 8px 20px;
-  font-size: 18px;
-  font-family: Onest Regular, sans-serif;
-  cursor: pointer;
-  color: #404141;
-  transition: background-color 0.2s;
-}
-
-.tab:hover {
-  background-color: #e8d8b8;
-}
-
-.tab.active {
-  background-color: #e8d8b8;
-}
-
-/* Сетка для карточек */
 .catalog__items {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: start;
   margin-bottom: 100px;
-}
-
-/* Состояния (загрузка, ошибка, пусто) */
-.loading, .error, .empty {
-  text-align: center;
-  font-family: 'Onest Regular';
-  font-size: 20px;
-  padding: 50px 0;
-  color: #404141;
-}
-
-.error {
-  color: #d32f2f;
 }

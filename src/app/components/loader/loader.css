@@ -12,12 +12,12 @@
     font-size: 40px;
     color: #404141;
   }
-  .loadText:last-child {
+
+  .loadText--sub {
     margin-top: 16px;
     font-size: 25px;
     color: #222727;
     font-family: 'Onest Light', sans-serif;
-
   }
 }
 
@@ -25,6 +25,20 @@
   top: 35%;
   position: absolute;
   animation: spin 1s linear infinite;
+}
+
+.loader-container--overlay {
+  padding: 0;
+
+  .spinner {
+    position: static;
+  }
+
+  .loadText {
+    margin-top: 20px;
+    font-size: 32px;
+    color: #404141;
+  }
 }
 
 @keyframes spin {

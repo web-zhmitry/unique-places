@@ -10,7 +10,6 @@ import { Footer } from '../../components/footer/footer';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-
 export class Login {
   private authService = inject(AuthService);
   private router = inject(Router);

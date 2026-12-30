@@ -121,15 +121,6 @@
   align-self: flex-start;
 }
 
-.item--expanded {
-  height: auto;
-}
-
-.item--expanded .item__descr {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
 .item__favorite {
   position: absolute;
   top: 16px;
@@ -151,15 +142,4 @@
   font-size: 14px;
   font-family: 'Onest Regular';
   background: #e8d8b8;
-}
-
-.modal__favorite {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  border-radius: 100px;
 }

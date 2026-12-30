@@ -1,11 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { FavoritesStore } from '../../shareds/stores/favorites';
-import { PlaceCard } from '../../components/place-card/place-card';
-import { PlaceModal } from '../../components/place-modal/place-modal';
-import { Loader } from '../../components/loader/loader';
+import { Component, OnInit, inject } from '@angular/core';
 import { EmptyState } from '../../components/empty-state/empty-state';
 import { ErrorState } from '../../components/error-state/error-state';
+import { Loader } from '../../components/loader/loader';
+import { PlaceCard } from '../../components/place-card/place-card';
+import { PlaceModal } from '../../components/place-modal/place-modal';
 import { Place } from '../../models/place';
+import { FavoritesStore } from '../../shareds/stores/favorites';
 
 @Component({
   selector: 'app-favorites',
