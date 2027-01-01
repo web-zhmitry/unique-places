@@ -1,6 +1,6 @@
 :host {
   display: block;
-  background-image: url('/img/catalog-bg.png');
+  background-image: url('../../../assets/img/catalog-bg.png');
 }
 
 .container {
@@ -8,23 +8,25 @@
 }
 
 .places-header__wrapper {
-  display: flex;
-  justify-content: flex-end;
   position: relative;
   overflow: hidden;
+  height: 215px;
+  clip-path: ellipse(77.07% 71.16% at 50% 28.42%);
 
   .white-to-transparent {
     position: absolute;
     left: 0;
-    height: 215px;
+    height: 100%;
     width: 80%;
     background: linear-gradient(to right, rgba(255, 255, 255, 1) 60%, rgba(255, 255, 255, 0) 100%);
-    border-radius: 0 0 0 40%;
   }
 
   img {
+    display: block;
+    width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: right center;
   }
 }
 

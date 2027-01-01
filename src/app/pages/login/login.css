@@ -9,7 +9,7 @@
   display: flex;
   flex: 1;
   min-height: 0;
-  background-image: url('/img/catalog-bg.png');
+  background-image: url('../../../assets/img/catalog-bg.png');
 }
 
 .login-page {

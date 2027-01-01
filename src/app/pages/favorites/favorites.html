@@ -7,8 +7,8 @@
   <div class="favorites-title">
     <span>Избранные места</span>
     <div class="line-star">
-      <img src="/img/line.png" alt="" class="line" />
-      <img src="/img/star.png" alt="" class="star" />
+      <img src="./img/line.png" alt="" class="line" />
+      <img src="./img/star.png" alt="" class="star" />
     </div>
     <span>Места, которые вы хотите сохранить и однажды посетить</span>
   </div>
@@ -19,7 +19,7 @@
     <app-loader />
   } @else if (favoritesStore.favorites().length === 0) {
     <app-empty-state
-      image="/img/favorites-empty.png"
+      image="./img/favorites-empty.png"
       title="В избранном пока ничего нет"
       description="Сохраняйте интересные места, чтобы не потерять их"
       [showButton]="true"

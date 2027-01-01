@@ -1,3 +1,10 @@
+:host {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  z-index: 500;
+}
+
 .footer {
   background: #f4f0e9;
   padding: 30px 0;

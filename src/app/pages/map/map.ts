@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as L from 'leaflet';
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { ErrorState } from '../../components/error-state/error-state';
 import { Loader } from '../../components/loader/loader';
 import { PlaceModal } from '../../components/place-modal/place-modal';
@@ -42,8 +43,8 @@ export class Map implements OnInit, OnDestroy {
   private pinIcon = L.divIcon({
     className: 'map-pin',
     html:
-      '<img class="map-pin__default" src="/img/marker.svg" width="16" height="22" alt="" draggable="false">' +
-      '<img class="map-pin__active" src="/img/marker-active.svg" width="32" height="32" alt="" draggable="false">',
+      '<img class="map-pin__default" src="./img/marker.svg" width="16" height="22" alt="" draggable="false">' +
+      '<img class="map-pin__active" src="./img/marker-active.svg" width="32" height="32" alt="" draggable="false">',
     iconSize: [32, 32],
     iconAnchor: [16, 32],
     popupAnchor: [0, -30],
@@ -121,11 +122,10 @@ export class Map implements OnInit, OnDestroy {
       maxZoom: 19,
     }).setView([20, 0], 2);
 
-    L.tileLayer('https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png?lang=ru', {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ' +
-        '<a href="https://maps.wikimedia.org/">Wikimedia</a>',
-      maxZoom: 19,
+    maplibreGL({
+      style: new URL('map-style.json', document.baseURI).href,
+      attributionControl: false,
+      interactive: false,
     }).addTo(map);
 
     this.markersLayer = L.layerGroup().addTo(map);

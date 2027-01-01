@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './empty-state.css',
 })
 export class EmptyState {
-  @Input() image = '/img/empty.png';
+  @Input() image = './img/empty.png';
   @Input() title = 'Ничего не найдено';
   @Input() description = 'В этой категории пока нет уникальных мест';
   @Input() showButton = false;

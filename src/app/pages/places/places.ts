@@ -59,7 +59,7 @@ export class Places implements OnInit {
   }
 
   getEmptyImage(): string {
-    return this.category() === 'all' ? '/img/empty-box.png' : '/img/empty.png';
+    return this.category() === 'all' ? './img/empty-box.png' : './img/empty.png';
   }
 
   getEmptyTitle(): string {
